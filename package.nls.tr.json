@@ -1,0 +1,17 @@
+{
+  "description": "Python ortamlarını kolayca yönet: venv oluştur, 20 proje şablonundan biriyle başla, paketleri güvenle bul ve kur, projeni çalıştır, hataların nedenini gör.",
+  "untrusted": "Venvy, çalışma alanında Python ve paket kurucuları çalıştırır.",
+  "createVenv": "Venv Oluştur ve Aktif Et",
+  "search": "Paket Ara",
+  "installRequirements": "requirements.txt Kur",
+  "saveRequirements": "requirements.txt Kaydet",
+  "refresh": "Yenile",
+  "packages": "Paketler",
+  "language": "Venvy panelinin ve mesajlarının dili. Auto, VS Code dilini izler.",
+  "choosePython": "Python Sürümü Seçerek Venv Oluştur…",
+  "rebuildVenv": "Venv’i Yeniden Kur",
+  "start": "Projeyi Başlat",
+  "stop": "Projeyi Durdur",
+  "restart": "Projeyi Yeniden Başlat",
+  "newProject": "Şablondan Yeni Proje…"
+}

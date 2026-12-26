@@ -1,0 +1,194 @@
+{
+  "name": "venvy",
+  "displayName": "Venvy",
+  "description": "%description%",
+  "version": "0.5.1",
+  "publisher": "fo59",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "python",
+    "venv",
+    "virtualenv",
+    "pip",
+    "uv",
+    "requirements.txt",
+    "pypi",
+    "homebrew",
+    "fastapi",
+    "django",
+    "flask",
+    "streamlit"
+  ],
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#0E3B25",
+    "theme": "dark"
+  },
+  "main": "./out/src/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "workspaceContains:*.py",
+    "workspaceContains:requirements.txt",
+    "workspaceContains:pyproject.toml",
+    "workspaceContains:.venv/pyvenv.cfg",
+    "workspaceContains:venv/pyvenv.cfg"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%untrusted%"
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "venvy",
+          "title": "Venvy",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "venvy": [
+        {
+          "type": "webview",
+          "id": "venvy.panel",
+          "name": "%packages%"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "venvy.createVenv",
+        "title": "%createVenv%",
+        "category": "Venvy",
+        "icon": "$(add)"
+      },
+      {
+        "command": "venvy.choosePython",
+        "title": "%choosePython%",
+        "category": "Venvy"
+      },
+      {
+        "command": "venvy.rebuildVenv",
+        "title": "%rebuildVenv%",
+        "category": "Venvy"
+      },
+      {
+        "command": "venvy.search",
+        "title": "%search%",
+        "category": "Venvy",
+        "icon": "$(search)"
+      },
+      {
+        "command": "venvy.installRequirements",
+        "title": "%installRequirements%",
+        "category": "Venvy",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "venvy.saveRequirements",
+        "title": "%saveRequirements%",
+        "category": "Venvy",
+        "icon": "$(save)"
+      },
+      {
+        "command": "venvy.refresh",
+        "title": "%refresh%",
+        "category": "Venvy",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "venvy.start",
+        "title": "%start%",
+        "category": "Venvy",
+        "icon": "$(play)"
+      },
+      {
+        "command": "venvy.stop",
+        "title": "%stop%",
+        "category": "Venvy",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "venvy.restart",
+        "title": "%restart%",
+        "category": "Venvy",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "venvy.newProject",
+        "title": "%newProject%",
+        "category": "Venvy",
+        "icon": "$(new-folder)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "venvy.refresh",
+          "when": "view == venvy.panel",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Venvy",
+      "properties": {
+        "venvy.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "tr",
+            "ru"
+          ],
+          "enumItemLabels": [
+            "Auto",
+            "English",
+            "Türkçe",
+            "Русский"
+          ],
+          "default": "auto",
+          "scope": "application",
+          "description": "%language%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('out',{recursive:true,force:true})\"",
+    "compile": "npm run clean && tsc -p .",
+    "test": "npm run compile && node --test out/test/core.test.js out/test/project.test.js out/test/python.test.js out/test/history.test.js out/test/run.test.js out/test/templates.test.js out/test/diagnose.test.js out/test/dependencies.test.js out/test/safety.test.js",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "1.90",
+    "typescript": "^7.1.2"
+  },
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fo59/venvy.git"
+  },
+  "homepage": "https://github.com/fo59/venvy#readme",
+  "bugs": {
+    "url": "https://github.com/fo59/venvy/issues"
+  },
+  "author": {
+    "name": "fo59",
+    "url": "https://github.com/fo59"
+  }
+}

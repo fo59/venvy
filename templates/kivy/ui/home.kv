@@ -1,0 +1,13 @@
+<Home>:
+    orientation: "vertical"
+    padding: 24
+    spacing: 12
+
+    Label:
+        text: f"Clicked {root.count} times"
+
+    Button:
+        text: "Click me"
+        size_hint_y: None
+        height: 48
+        on_release: root.count += 1

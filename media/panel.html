@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-strings="{{strings}}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="{{csp}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{css}}">
+  <title>Venvy</title>
+</head>
+<body>
+  <template id="icon-up"><svg viewBox="0 0 16 16"><path d="M8 13V3.5M4 7.5l4-4 4 4"/></svg></template>
+  <template id="icon-undo"><svg viewBox="0 0 16 16"><path d="M5.5 3 2.5 6l3 3M2.5 6h7a3.5 3.5 0 0 1 0 7H6"/></svg></template>
+  <template id="icon-trash"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.5 9h6l.5-9M7 7v4M9 7v4"/></svg></template>
+
+  <template id="icon-play"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></template>
+  <template id="icon-stop"><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></template>
+  <template id="icon-restart"><svg viewBox="0 0 16 16"><path d="M12.5 8A4.5 4.5 0 1 1 11 4.7M11 2v3H8"/></svg></template>
+  <template id="icon-close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></template>
+
+  <header>
+    <button id="folder" class="link" data-label="Choose folder" hidden></button>
+    <div class="status">
+      <span id="dot" class="dot"></span>
+      <h1 id="title"></h1>
+      <span id="subtitle" role="status"></span>
+      <button id="terminal" class="icon" data-label="Open terminal" hidden>
+        <svg viewBox="0 0 16 16"><path d="M1.5 3h13v10h-13zM4 6l2 2-2 2M8 10.5h3.5"/></svg>
+      </button>
+      <button id="settings-toggle" class="icon" data-label="Settings" aria-expanded="false" aria-controls="settings">
+        <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M6.8 1.8h2.4l.3 1.8 1.3.8 1.7-.7 1.2 2.1-1.4 1.1v1.5l1.4 1.1-1.2 2.1-1.7-.7-1.3.8-.3 1.8H6.8l-.3-1.8-1.3-.8-1.7.7-1.2-2.1 1.4-1.1V6.9L2.3 5.8l1.2-2.1 1.7.7 1.3-.8z"/></svg>
+      </button>
+    </div>
+    <div id="create-row" class="buttons" hidden>
+      <button id="create" class="primary" data-t>Create venv</button>
+      <button id="python" class="secondary" data-t>Python version…</button>
+    </div>
+    <button id="new-project" class="link" data-t hidden>New project from a template…</button>
+  </header>
+
+  <section id="settings" hidden>
+    <h2 data-t>Settings</h2>
+    <div class="setting">
+      <label for="language" data-t>Language</label>
+      <select id="language">
+        <option value="en">English</option>
+        <option value="tr">Türkçe</option>
+        <option value="ru">Русский</option>
+      </select>
+    </div>
+    <p class="about">Venvy {{version}} · <button id="author" class="link"></button></p>
+  </section>
+
+  <div class="search">
+    <input id="query" type="text" data-label="Search packages" spellcheck="false" autocomplete="off">
+    <button id="clear" class="icon" data-label="Clear search" hidden>
+      <svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>
+    </button>
+  </div>
+  <div id="filters" class="filters" role="group" data-label="Source" hidden>
+    <button data-filter="all" aria-pressed="true" data-t>All</button>
+    <button data-filter="pypi" aria-pressed="false">Python</button>
+    <button data-filter="brew" aria-pressed="false">Homebrew</button>
+  </div>
+  <p id="notice" class="note" hidden><span></span> <button class="link" data-t>Retry</button></p>
+
+  <main>
+    <div id="cards" role="status"></div>
+    <section id="run" hidden>
+      <h2 data-t>Run</h2>
+      <div class="run-row">
+        <select id="app" data-label="What to run"></select>
+        <span id="run-buttons"></span>
+      </div>
+      <button id="url" class="link" hidden></button>
+      <code id="run-command"></code>
+    </section>
+    <section id="health" hidden>
+      <h2 data-t>Project check</h2>
+      <ul id="health-list"></ul>
+    </section>
+    <section id="results" hidden>
+      <ul id="result-list"></ul>
+      <p id="result-empty" class="note" hidden></p>
+    </section>
+    <section id="installed">
+      <h2 data-t>Installed</h2>
+      <ul id="installed-list"></ul>
+      <p id="installed-empty" class="note" hidden></p>
+      <p id="installed-error" class="note" hidden></p>
+      <div class="links">
+        <button id="check" class="link"></button>
+        <button id="req-install" class="link" data-t>Install requirements.txt</button>
+        <button id="req-save" class="link" data-t>Save requirements.txt</button>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <h2 data-t>History</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+  <script nonce="{{nonce}}" src="{{js}}"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chat</title>
+</head>
+<body>
+  <form>
+    <input name="text" autocomplete="off" autofocus>
+    <button>Send</button>
+  </form>
+  <ul></ul>
+  <script>
+    const socket = new WebSocket(`ws://${location.host}/ws`);
+    const form = document.querySelector("form");
+    socket.onmessage = ({ data }) => {
+      const item = document.createElement("li");
+      item.textContent = data;
+      document.querySelector("ul").append(item);
+    };
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      socket.send(form.text.value);
+      form.reset();
+    };
+  </script>
+</body>
+</html>

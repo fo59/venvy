@@ -1,0 +1,13 @@
+src/**
+test/**
+out/test/**
+node_modules/**
+tsconfig.json
+.gitignore
+.vscode/**
+*.vsix
+docs/**
+.github/**
+README.tr.md
+README.ru.md
+PLAN.md

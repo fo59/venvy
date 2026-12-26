@@ -1,0 +1,17 @@
+{
+  "description": "Python environments without the busywork: create a venv, start from 20 project templates, find and install packages safely, run your app and see errors explained.",
+  "untrusted": "Venvy runs Python and package installers in your workspace.",
+  "createVenv": "Create & Activate venv",
+  "search": "Search Packages",
+  "installRequirements": "Install requirements.txt",
+  "saveRequirements": "Save requirements.txt",
+  "refresh": "Refresh",
+  "packages": "Packages",
+  "language": "Language of the Venvy panel and messages. Auto follows VS Code.",
+  "choosePython": "Create venv with a Specific Python…",
+  "rebuildVenv": "Rebuild venv",
+  "start": "Start Project",
+  "stop": "Stop Project",
+  "restart": "Restart Project",
+  "newProject": "New Project from a Template…"
+}

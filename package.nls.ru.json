@@ -1,0 +1,17 @@
+{
+  "description": "Окружения Python без рутины: создайте venv, начните с одного из 20 шаблонов, безопасно находите и ставьте пакеты, запускайте проект и получайте объяснение ошибок.",
+  "untrusted": "Venvy запускает Python и установщики пакетов в рабочей области.",
+  "createVenv": "Создать и активировать venv",
+  "search": "Поиск пакетов",
+  "installRequirements": "Установить requirements.txt",
+  "saveRequirements": "Сохранить requirements.txt",
+  "refresh": "Обновить",
+  "packages": "Пакеты",
+  "language": "Язык панели и сообщений Venvy. Auto следует языку VS Code.",
+  "choosePython": "Создать venv с выбранной версией Python…",
+  "rebuildVenv": "Пересоздать venv",
+  "start": "Запустить проект",
+  "stop": "Остановить проект",
+  "restart": "Перезапустить проект",
+  "newProject": "Новый проект по шаблону…"
+}
